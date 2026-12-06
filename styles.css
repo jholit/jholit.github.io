@@ -1,3 +1,6 @@
+/* ============================================================
+   01. Typography, design tokens and base styles
+   ============================================================ */
 @font-face {
   font-family: "Portfolio Serif";
   src: url("assets/NotoSerifDisplay-Regular.ttf") format("truetype");
@@ -16,9 +19,23 @@
 
 :root {
   color-scheme: light;
-  --ink: #272624;
+  --font-display: "Portfolio Serif", Georgia, serif;
+  --font-text: Georgia, "Noto Serif", serif;
+  --ink: #000;
   --paper: #f4ede5;
-  font-family: "Portfolio Serif", Georgia, serif;
+  --section-paper: #f5f1eb;
+  --footer-paper: #f8f3ed;
+  --rule: #b9aca0;
+  --page-gutter: 6.1%;
+  --copy-width: 640px;
+  --text-size: clamp(2.25rem, 1.5vw, 2.5rem);
+  --text-leading: 1.65;
+  --kicker-size: clamp(1.75rem, 1.15vw, 2rem);
+  --kicker-tracking: .16em;
+
+  /* Retains the original 8px rem baseline at the default browser size. */
+  font-size: 50%;
+  font-family: var(--font-text);
   color: var(--ink);
   background: var(--paper);
 }
@@ -26,170 +43,352 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { min-width: 320px; margin: 0; }
-button, a { -webkit-tap-highlight-color: transparent; }
-a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
-.site-header {
-  height: clamp(70px, 6.24vw, 120px);
-  display: grid;
-  place-items: center;
-  background: #242321;
-  color: #faf8f5;
-}
-
-.primary-nav { display: flex; align-items: center; gap: clamp(28px, 3.1vw, 60px); }
-.primary-nav a {
-  color: inherit;
-  text-decoration: none;
-  font-size: clamp(16px, 1.55vw, 28px);
-  line-height: 1.3;
-  transition: opacity .2s ease;
-}
-.primary-nav a:hover { opacity: .65; }
-
-.paper {
-  min-height: 0;
-  background: var(--paper) url("assets/parchment.webp") center center / 100% 100% no-repeat;
-}
-.hero, .about { position: relative; }
-.hero { height: min(59.7vw, 1147px); min-height: 625px; }
-.about { height: min(52.1vw, 1000px); min-height: 565px; }
-
-.hero-copy {
-  position: absolute;
-  top: 15.3%;
-  right: 5.7%;
-  width: 47%;
-  text-align: right;
-}
-.hero h1, .about h2 {
+h1, h2, h3 {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 400;
+}
+
+p {
+  margin: 0;
+  font-size: var(--text-size);
+  line-height: var(--text-leading);
+  font-style: normal;
+}
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ============================================================
+   02. Shared page structure
+   ============================================================ */
+.paper { background-color: var(--paper); }
+
+.intro {
+  position: relative;
+  background-image: linear-gradient(#f4ede538, #f4ede538), url("assets/parchment.webp");
+  background-position: center, center;
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Twelve equal columns; equal top and bottom rows centre the copy. */
+.about, .hero, .writings, .contact {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding-inline: var(--page-gutter);
+}
+
+.about-copy, .hero-copy, .section-copy {
+  grid-column: 4 / 10;
+  grid-row: 2;
+  justify-self: center;
+  width: 100%;
+  max-width: var(--copy-width);
+  min-width: 0;
+  text-align: left;
+}
+
+/* ============================================================
+   03. Header and contact controls
+   ============================================================ */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(28px, 3vw, 56px) var(--page-gutter);
+  background: transparent;
+}
+
+.brand-link, .linkedin-link, .email-trigger, .email-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.brand-link, .linkedin-link { text-decoration: none; }
+.brand-logo { display: block; width: clamp(100px, 8vw, 150px); height: auto; }
+.header-contact-links { display: flex; align-items: center; gap: 16px; }
+.linkedin-link { min-width: 44px; }
+.linkedin-icon, .email-icon { display: block; width: 28px; height: 28px; }
+
+.email-trigger, .email-close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.brand-link:hover, .linkedin-link:hover, .email-trigger:hover, .email-close:hover {
+  opacity: .7;
+}
+
+/* ============================================================
+   04. About — The Man / Behind the Words
+   ============================================================ */
+.about {
+  min-height: clamp(565px, 52.1vw, 1000px);
+  padding-block: 64px;
+}
+
+.about h2, .hero h1 { line-height: 1; }
+.about h2 { font-size: clamp(9rem, 6vw, 17rem); }
+
+/* Both introductory sections share one kicker and paragraph treatment.
+   The current About paragraph also carries .hero-description in HTML. */
+.about-kicker, .hero-kicker {
+  margin: .65em 0 0;
+  font-size: var(--kicker-size);
+  line-height: 1.5;
+  letter-spacing: var(--kicker-tracking);
+}
+
+.about-body > p, .hero-copy > .hero-description { margin-top: 1.55em; }
+
+/* ============================================================
+   05. Hero — Architectural Writing
+   ============================================================ */
+.hero {
+  min-height: clamp(625px, 59.7vw, 1147px);
+  padding-block: 64px;
+}
+
+/* Keep the oversized display heading, but constrain its longest word
+   to the available space to the right of the centred copy column. */
+.hero h1 { font-size: min(clamp(11rem, 6vw, 20rem), 7.7vw); }
+
+/* ============================================================
+   06. Writings and shared lower-section typography
+   ============================================================ */
+.writings, .contact { background: var(--section-paper); }
+.writings { padding-block: clamp(90px, 8vw, 150px) 0; }
+.writings .section-copy { grid-column: 1 / -1; max-width: 1280px; }
+
+.section-heading {
+  font-size: clamp(6rem, 5vw, 12rem);
   letter-spacing: -.075em;
   line-height: 1;
 }
-.hero h1 { font-size: clamp(106px, 11.7vw, 225px); }
-.hero-kicker {
-  margin: .65em .04em 0 0;
-  font-size: clamp(14px, 1.35vw, 25px);
-  line-height: 2.04;
-  letter-spacing: .35em;
-}
-.hero-description {
-  margin: 1.55em .2em 0 0;
-  font-size: clamp(18px, 1.82vw, 35px);
-  line-height: 1.47;
-  font-style: italic;
-  letter-spacing: .013em;
+
+.section-intro { margin-top: 1.55em; max-width: var(--copy-width); }
+
+.writing-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+  margin-top: 52px;
 }
 
-.about-copy {
-  position: absolute;
-  top: 7.4%;
-  left: 57.1%;
-  width: 37%;
+.writing-item {
+  min-width: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
-.about h2 { font-size: clamp(80px, 9.1vw, 175px); }
-.about-kicker {
-  margin: .34em 0 2.5em;
-  font-size: clamp(12px, 1.16vw, 22px);
-  line-height: 1.6;
-  letter-spacing: .28em;
-  white-space: nowrap;
-}
-.about-body {
-  font-size: clamp(18px, 1.65vw, 31px);
-  line-height: 1.38;
-}
-.about-body p { margin: 0 0 .65em; }
-.genres {
-  margin: 2.1em 0 0;
-  font-size: clamp(11px, 1.08vw, 21px);
-  font-style: italic;
-  letter-spacing: .19em;
-  white-space: nowrap;
-}
-.genres span { padding: 0 .15em; }
 
+.writing-item h3 {
+  font-size: clamp(2.6rem, 2vw, 3.5rem);
+  line-height: 1.3;
+  padding-bottom: 16px;
+}
+.writing-divider { color: #766b60; }
+.writing-discipline { font-style: italic; }
+.writing-item p {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  max-width: var(--copy-width);
+}
+.writing-item .project-button {
+  justify-self: start;
+  align-self: end;
+  margin-top: 24px;
+}
+
+/* ============================================================
+   07. Contact and shared action buttons
+   ============================================================ */
+.contact {
+  min-height: 350px;
+  padding-block: clamp(90px, 8vw, 150px);
+}
+
+.contact .section-copy { grid-column: 1 / -1; text-align: center; }
+.contact .section-intro { margin-inline: auto; }
+/* The note is already marked up with <em> in the HTML. */
+
+.return-to-top, .project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 2rem / 1.5 var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 100ms ease;
+}
+
+.return-to-top { margin-top: 32px; }
+.return-to-top:is(:hover, :focus-visible), .project-button:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--section-paper);
+}
+.return-to-top:focus-visible, .project-button:focus-visible { outline-color: var(--ink); }
+.return-to-top:active, .project-button:active { transform: translateY(1px); }
+
+/* ============================================================
+   08. Email and project dialogs
+   ============================================================ */
+html.email-dialog-open, html.email-dialog-open body,
+html.project-dialog-open, html.project-dialog-open body { overflow: hidden; }
+
+.email-dialog {
+  width: min(600px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(24px, 4vw, 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 64px #20180f29;
+}
+
+.email-dialog::backdrop { background: #20180f66; }
+.email-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.email-dialog h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.055em; line-height: 1.15; }
+.email-close { flex: 0 0 44px; margin-right: -10px; }
+.email-close svg { width: 24px; height: 24px; }
+.project-dialog #project-availability { margin-top: 20px; }
+
+.email-recipient { margin: 12px 0 32px; font-size: 2rem; font-style: italic; line-height: 1.5; }
+.email-form { display: grid; gap: 24px; }
+.email-field { display: grid; gap: 10px; min-width: 0; }
+.email-field label { font-size: 2rem; line-height: 1.5; }
+
+.email-field input, .email-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 12px 14px;
+  background: #fff5;
+  color: var(--ink);
+  font: 400 2rem / 1.5 var(--font-text);
+}
+
+.email-field textarea { min-height: 150px; resize: vertical; }
+.email-form-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.email-form-footer p { max-width: 240px; font-size: 1.75rem; line-height: 1.5; color: #5e5147; }
+
+.email-send {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 2rem / 1.5 var(--font-text);
+}
+
+.email-send:disabled { opacity: .45; cursor: not-allowed; }
+.email-form :is(input, textarea, button):focus-visible { outline-color: var(--ink); }
+
+/* ============================================================
+   09. Footer
+   ============================================================ */
 .site-footer {
   min-height: clamp(76px, 6.95vw, 134px);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
-  padding: 16px 6.1%;
-  background: #f8f3ed;
-  font-size: clamp(14px, 1.25vw, 23px);
+  padding: 16px var(--page-gutter);
+  background: var(--footer-paper);
 }
-.site-footer p { margin: 0; }
 
-/* The visibility state is set only after JS is ready, so text remains visible
-   if scripts are blocked or the visitor requests reduced motion. */
+.site-footer p { font-size: clamp(1.75rem, 1.1vw, 2rem); line-height: 1.5; }
+
+/* ============================================================
+   10. JavaScript-controlled reveal animations
+   ============================================================ */
+/* These states are applied by script.js, not present in static HTML. */
 @media (prefers-reduced-motion: no-preference) {
-  .js-motion .reveal { opacity: 0; transform: translateX(-18px); filter: blur(3px); }
-  .js-motion .reveal.is-visible {
+  .js-motion .reveal-heading { opacity: 0; transform: translateX(-150px); filter: blur(2px); }
+  .js-motion .reveal-heading.is-visible {
     opacity: 1;
     transform: translateX(0);
     filter: blur(0);
-    transition: opacity .72s ease-out, transform .72s ease-out, filter .72s ease-out;
+    transition: opacity 1s ease, transform 1.6s ease-out, filter 1.25s ease-out;
   }
-  .js-motion .hero-kicker { transition-delay: .08s; }
-  .js-motion .hero-description { transition-delay: .16s; }
-  .js-motion .about-kicker { transition-delay: .08s; }
-  .js-motion .about-body { transition-delay: .16s; }
-  .js-motion .genres { transition-delay: .24s; }
-}
-
-.info-dialog {
-  width: min(90vw, 490px);
-  padding: 26px 30px 30px;
-  border: 1px solid #b9aca0;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 18px 70px #1714114d;
-}
-.info-dialog::backdrop { background: #19171487; }
-.dialog-top { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
-.dialog-top h2 { margin: 0; font-size: 31px; font-weight: 400; }
-.dialog-close { border: 0; background: none; color: inherit; font: 33px/1 Georgia, serif; cursor: pointer; }
-.info-dialog p { margin: 16px 0 0; font-size: 17px; line-height: 1.55; }
-
-@media (max-width: 760px) {
-  .site-header { height: 72px; }
-  .primary-nav { gap: clamp(22px, 7vw, 44px); }
-  .primary-nav a { font-size: 16px; }
-  .paper { background-size: auto 100%; background-position: 31% center; }
-  .hero { height: max(620px, 90svh); min-height: 0; }
-  .hero-copy {
-    top: 12%; right: 6%; left: 6%; width: auto;
-    padding: 20px 0 24px;
-    text-shadow: 0 1px 12px #f6efe8;
+  .js-motion .word { display: inline-block; opacity: 0; transform: translateX(-.35em); filter: blur(1px); }
+  .js-motion .words-started .word {
+    animation: write-word .70s ease-out both;
+    animation-delay: var(--word-delay);
   }
-  .hero h1 { font-size: clamp(74px, 15vw, 118px); }
-  .hero-kicker { font-size: clamp(11px, 2.7vw, 16px); letter-spacing: .22em; line-height: 1.8; }
-  .hero-description { margin-top: 2em; font-size: clamp(17px, 3.8vw, 23px); }
-  .desktop-break { display: none; }
-  .about { height: auto; min-height: 640px; padding: 80px 7% 115px; }
-  .about-copy { position: relative; top: auto; left: auto; width: min(100%, 590px); margin-left: auto; }
-  .about h2 { font-size: clamp(76px, 15vw, 120px); }
-  .about-kicker { font-size: clamp(11px, 2.5vw, 16px); white-space: normal; margin-bottom: 2.3em; }
-  .about-body { font-size: clamp(17px, 3.4vw, 21px); }
-  .genres { white-space: normal; line-height: 2; font-size: 12px; }
-  .site-footer { min-height: 90px; padding: 20px 7%; font-size: 13px; }
-}
-
-@media (max-width: 440px) {
-  .hero { height: 600px; }
-  .hero-copy { top: 14%; }
-  .hero h1 { font-size: clamp(67px, 17vw, 76px); }
-  .hero-kicker { font-size: 11px; }
-  .hero-description { font-size: 17px; }
-  .about { padding-top: 75px; }
-  .about h2 { font-size: 70px; }
-  .site-footer { align-items: flex-start; flex-direction: column; gap: 4px; padding-block: 20px; }
+  @keyframes write-word {
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .primary-nav a { transition: none; }
+  .return-to-top, .project-button { transition: none; }
+  .return-to-top:active, .project-button:active { transform: none; }
+}
+
+/* ============================================================
+   11. Responsive layout
+   ============================================================ */
+@media (max-width: 760px) {
+  :root {
+    --page-gutter: 7%;
+    --text-size: clamp(2.125rem, 3vw, 2.5rem);
+    --kicker-size: clamp(1.75rem, 2.2vw, 2rem);
+    --kicker-tracking: .14em;
+  }
+
+  .site-header { padding-block: 28px; }
+  .intro { background-size: 100% 100%, auto 100%; background-position: center, 31% center; }
+  .about, .hero, .writings, .contact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-copy, .hero-copy, .section-copy { grid-column: 1 / -1; }
+
+  .about { min-height: 640px; padding-block: 80px; }
+  .about h2 { font-size: min(clamp(8.5rem, 12vw, 12rem), 13vw); }
+  .hero { min-height: max(620px, 90svh); }
+  .hero-copy { text-shadow: 0 1px 12px #f6efe8; }
+  .hero h1 { font-size: min(clamp(9rem, 12vw, 13rem), 10vw); }
+  .section-heading { font-size: clamp(4.5rem, 7vw, 6rem); }
+
+  .writings { padding-block: 80px 0; }
+  .writing-list { grid-template-columns: 1fr; gap: 40px; margin-top: 36px; }
+  .writing-item { grid-row: auto; grid-template-rows: auto auto auto; }
+  .contact { min-height: 300px; padding-block: 80px; }
+  .site-footer { min-height: 90px; padding-block: 20px; }
+}
+
+@media (max-width: 440px) {
+  .hero { min-height: 600px; }
+  .site-footer { align-items: flex-start; flex-direction: column; gap: 4px; }
 }

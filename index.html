@@ -3,55 +3,137 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#242321" />
+    <meta name="theme-color" content="#f4ede5" />
     <meta name="description" content="Jaqweal Holit — a professional writer focused on clarity, narrative, and meaningful content." />
     <title>Jaqweal Holit | Writer</title>
     <link rel="preload" href="assets/parchment.webp" as="image" type="image/webp" />
+    <link rel="icon" href="assets/branding/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon-adaptive.svg" />
+    <link rel="apple-touch-icon" href="assets/branding/favicon-black-180.png" />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="script.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#writings" data-panel="writings">Writings</a>
-        <a href="#blog" data-panel="blog">Blog</a>
-        <a href="#contact" data-panel="contact">Contact</a>
-      </nav>
-    </header>
-
     <main class="paper" id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 class="reveal" id="hero-title">WRITER</h1>
-          <p class="hero-kicker reveal">CONTENT, EDITORIAL, AND<br />THOUGHTFUL STORYTELLING.</p>
-          <p class="hero-description reveal">A professional writer focused on clarity,<br class="desktop-break" /> narrative, and meaningful content<br class="desktop-break" /> that informs, engages, and endures.</p>
+      <div class="intro">
+        <header class="site-header">
+          <a class="brand-link" href="#main" aria-label="Jaqweal Holit — home">
+            <img class="brand-logo" src="assets/branding/jh-signature-black.svg" width="375" height="183" alt="J.H." />
+          </a>
+          <nav class="header-contact-links" aria-label="Contact links">
+            <button class="email-trigger" type="button" aria-label="Write an email to Jaqweal Holit" aria-haspopup="dialog" aria-controls="email-dialog">
+              <svg class="email-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="4" width="20" height="16" rx="1.5" />
+                <path d="m2 5 10 8L22 5" />
+              </svg>
+            </button>
+            <a class="linkedin-link" href="https://www.linkedin.com/in/jholit/" target="_blank" rel="noopener noreferrer" aria-label="Jaqweal Holit on LinkedIn (opens in a new tab)">
+              <svg class="linkedin-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="4" cy="4" r="2" />
+                <path d="M2 9h4v13H2zM10 9h4v2a4.5 4.5 0 0 1 8 3v8h-4v-7a2 2 0 0 0-4 0v7h-4z" />
+              </svg>
+            </a>
+          </nav>
+        </header>
+        <section class="about" aria-labelledby="about-title">
+          <div class="about-copy">
+            <h2 class="reveal-heading" id="about-title">THE MAN</h2>
+            <p class="about-kicker word-reveal">BEHIND THE WORDS...</p>
+            <div class="about-body">
+              <p class="hero-description word-reveal">Personally? I didn’t take the usual route into writing. My background is in UI/UX Design—understanding what catches the eye and how people move through information. Pair that with a natural instinct for words, and my move into Content and UX Writing raised an interesting question: what if I approached words the way I approached design?</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 class="reveal-heading" id="hero-title">ARCHITECTURAL WRITING</h1>
+            <p class="hero-kicker word-reveal">AND THE MEANING BEHIND IT</p>
+            <p class="hero-description word-reveal">Good writing draws us in and gives us something worth knowing. But how do we find, follow, and make sense of it? That's where Architectural Writing comes in—bringing together natural prose, UI/UX Design, and Information Architecture to give words a place, a purpose, and a path forward.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="writings" id="writings" aria-labelledby="writings-title">
+        <div class="section-copy">
+          <h2 class="section-heading" id="writings-title">THE WRITINGS ITSELF</h2>
+          <p class="section-intro">Discover how UX and Content Writing in their own right, come together through Information Architecture and finally Architectural Writing.</p>
+
+          <div class="writing-list">
+            <article class="writing-item">
+              <h3>HOLIX 3D <span class="writing-divider">|</span> <span class="writing-discipline">UX Writing</span></h3>
+              <p>The first project that examines the microcopy and presentation of a graphical interface of a 3D-based application.</p>
+              <button class="project-button" type="button" data-project="HOLIX 3D" aria-label="View project: HOLIX 3D" aria-haspopup="dialog" aria-controls="project-dialog">View project</button>
+            </article>
+            <article class="writing-item">
+              <h3>The Cosmic Calendar<span class="writing-divider">|</span> <span class="writing-discipline">Information Architecture</span></h3>
+              <p>My magnum opus that showcases a the full power of UX Writing, Content Writing, and Information Architecture with UI/UX Design principles. The project? Chronologically recording the events of the battles in the Star Wars franchies - starting with the three year conflict of the Clone Wars</p>
+              <button class="project-button" type="button" data-project="The Cosmic Calendar" aria-label="View project: The Cosmic Calendar" aria-haspopup="dialog" aria-controls="project-dialog">View project</button>
+            </article>
+            <article class="writing-item">
+              <h3>TBA <span class="writing-divider">|</span> <span class="writing-discipline">Content Writing</span></h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+              <button class="project-button" type="button" data-project="TBA" aria-label="View project: TBA" aria-haspopup="dialog" aria-controls="project-dialog">View project</button>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="about" aria-labelledby="about-title">
-        <div class="about-copy">
-          <h2 class="reveal" id="about-title">ABOUT</h2>
-          <p class="about-kicker reveal">THE WRITER BEHIND THE WORDS</p>
-          <div class="about-body reveal">
-            <p>I’m a writer transitioning into a full professional writing career, bringing a growing body of work, a deep respect for craft, and a curiosity for ideas, people, and the stories that connect us.</p>
-            <p>I write clear, thoughtful, and research-informed content—from long-form features and essays to editorial and brand storytelling.</p>
-          </div>
-          <p class="genres reveal">ESSAYS <span>/</span> FEATURES <span>/</span> EDITORIAL <span>/</span> CONTENT</p>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="section-copy">
+          <h2 class="section-heading" id="contact-title">CONTACT</h2>
+          <p class="section-intro">These projects are only the beginning. If the way I approach writing and design has piqued your interest, I'd welcome a conversation about what I could bring to your team. You can reach me on LinkedIn or by email.</p>
+
+          <p class="section-intro contact-note"><em>Note: I am currently considering remote positions only. This may change in the future.</em></p>
+          <a class="return-to-top" href="#main">Return to top</a>
         </div>
       </section>
     </main>
+
+    <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-dialog-title" aria-describedby="email-availability">
+      <div class="email-dialog-heading">
+        <h2 id="email-dialog-title">A FEW WORDS</h2>
+        <button class="email-close" type="button" aria-label="Close email form">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <!-- Add the verified recipient address when email delivery is connected. -->
+      <p class="email-recipient">To: Jaqweal Holit</p>
+      <form class="email-form" method="dialog">
+        <div class="email-field">
+          <label for="email-subject">Subject</label>
+          <input id="email-subject" name="subject" type="text" maxlength="200" autocomplete="off" autofocus />
+        </div>
+        <div class="email-field">
+          <label for="email-message">Message</label>
+          <textarea id="email-message" name="message" rows="6" maxlength="5000"></textarea>
+        </div>
+        <div class="email-form-footer">
+          <p id="email-availability">Email sending isn’t available yet.</p>
+          <button class="email-send" type="submit" disabled aria-describedby="email-availability">Send</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Temporary feedback for projects without destination pages. -->
+    <dialog class="email-dialog project-dialog" id="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-availability">
+      <div class="email-dialog-heading">
+        <h2 id="project-dialog-title">Project</h2>
+        <button class="email-close project-close" type="button" aria-label="Close project notice" autofocus>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <p id="project-availability">This project page is not available yet.</p>
+    </dialog>
 
     <footer class="site-footer">
       <p>© 2026 Jaqweal Holit</p>
       <p>Developed using AI-Assistance.</p>
     </footer>
 
-    <dialog class="info-dialog" aria-labelledby="dialog-title">
-      <div class="dialog-top">
-        <h2 id="dialog-title"></h2>
-        <button class="dialog-close" type="button" aria-label="Close">×</button>
-      </div>
-      <p id="dialog-message"></p>
-    </dialog>
   </body>
 </html>
