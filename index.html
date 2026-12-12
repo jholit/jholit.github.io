@@ -57,23 +57,13 @@
       <section class="writings" id="writings" aria-labelledby="writings-title">
         <div class="section-copy">
           <h2 class="section-heading" id="writings-title">THE WRITINGS ITSELF</h2>
-          <p class="section-intro">Discover how UX and Content Writing in their own right, come together through Information Architecture and finally Architectural Writing.</p>
+          <p class="section-intro">Explore Architectural Writing in practice—giving written content structure, purpose, and a path for readers to follow.</p>
 
-          <div class="writing-list">
+          <div class="writing-list writing-list-single">
             <article class="writing-item">
-              <h3>HOLIX 3D <span class="writing-divider">|</span> <span class="writing-discipline">UX Writing</span></h3>
-              <p>The first project that examines the microcopy and presentation of a graphical interface of a 3D-based application.</p>
-              <button class="project-button" type="button" data-project="HOLIX 3D" aria-label="View project: HOLIX 3D" aria-haspopup="dialog" aria-controls="project-dialog">View project</button>
-            </article>
-            <article class="writing-item">
-              <h3>The Cosmic Calendar<span class="writing-divider">|</span> <span class="writing-discipline">Information Architecture</span></h3>
-              <p>My magnum opus that showcases a the full power of UX Writing, Content Writing, and Information Architecture with UI/UX Design principles. The project? Chronologically recording the events of the battles in the Star Wars franchies - starting with the three year conflict of the Clone Wars</p>
-              <button class="project-button" type="button" data-project="The Cosmic Calendar" aria-label="View project: The Cosmic Calendar" aria-haspopup="dialog" aria-controls="project-dialog">View project</button>
-            </article>
-            <article class="writing-item">
-              <h3>TBA <span class="writing-divider">|</span> <span class="writing-discipline">Content Writing</span></h3>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-              <button class="project-button" type="button" data-project="TBA" aria-label="View project: TBA" aria-haspopup="dialog" aria-controls="project-dialog">View project</button>
+              <h3>The Cosmic Holocalendur <span class="writing-divider">|</span> <span class="writing-discipline">Architectural Writing</span></h3>
+              <p>The Star Wars galaxy is filled with stories, but following the events that connect them is another matter. The Cosmic Holocalendur brings those events into chronological order, beginning with the three-year conflict of the Clone Wars, to make a sprawling history easier to explore and understand.</p>
+              <a class="project-button" href="the-cosmic-holocalendur/index.html" aria-label="View project: The Cosmic Holocalendur">View project</a>
             </article>
           </div>
         </div>
@@ -90,44 +80,48 @@
       </section>
     </main>
 
-    <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-dialog-title" aria-describedby="email-availability">
+    <dialog class="email-dialog contact-dialog" id="email-dialog" aria-labelledby="email-dialog-title" aria-describedby="email-availability">
       <div class="email-dialog-heading">
         <h2 id="email-dialog-title">A FEW WORDS</h2>
-        <button class="email-close" type="button" aria-label="Close email form">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
+        <div class="email-dialog-actions">
+          <button class="email-expand" type="button" aria-label="Expand email form" aria-pressed="false" title="Expand email form">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
+          </button>
+          <button class="email-close" type="button" aria-label="Close email form" title="Close email form">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
       </div>
-      <!-- Add the verified recipient address when email delivery is connected. -->
-      <p class="email-recipient">To: Jaqweal Holit</p>
-      <form class="email-form" method="dialog">
+      <p class="email-recipient">To: Jaqweal Holit <a href="mailto:j.w.holit@gmail.com">j.w.holit@gmail.com</a></p>
+      <form class="email-form" action="mailto:j.w.holit@gmail.com" method="get">
+        <div class="email-field-pair">
+          <div class="email-field">
+            <label for="email-name">Full name</label>
+            <input id="email-name" name="name" type="text" maxlength="120" autocomplete="name" required autofocus />
+          </div>
+          <div class="email-field">
+            <label for="email-address">Email address</label>
+            <input id="email-address" name="email" type="email" maxlength="254" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="email-field">
+          <label for="email-company">Company or organization <span class="email-optional">(optional)</span></label>
+          <input id="email-company" name="company" type="text" maxlength="160" autocomplete="organization" />
+        </div>
         <div class="email-field">
           <label for="email-subject">Subject</label>
-          <input id="email-subject" name="subject" type="text" maxlength="200" autocomplete="off" autofocus />
+          <input id="email-subject" name="subject" type="text" maxlength="200" required />
         </div>
-        <div class="email-field">
+        <div class="email-field email-message-field">
           <label for="email-message">Message</label>
-          <textarea id="email-message" name="message" rows="6" maxlength="5000"></textarea>
+          <textarea id="email-message" name="message" rows="6" maxlength="3000" required></textarea>
         </div>
         <div class="email-form-footer">
-          <p id="email-availability">Email sending isn’t available yet.</p>
-          <button class="email-send" type="submit" disabled aria-describedby="email-availability">Send</button>
+          <p id="email-availability">Opens your email application with your message ready to send. Nothing is sent from this website.</p>
+          <button class="email-send" type="submit">Open email draft</button>
         </div>
+        <p class="email-status" role="status" aria-live="polite"></p>
       </form>
-    </dialog>
-
-    <!-- Temporary feedback for projects without destination pages. -->
-    <dialog class="email-dialog project-dialog" id="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-availability">
-      <div class="email-dialog-heading">
-        <h2 id="project-dialog-title">Project</h2>
-        <button class="email-close project-close" type="button" aria-label="Close project notice" autofocus>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-      </div>
-      <p id="project-availability">This project page is not available yet.</p>
     </dialog>
 
     <footer class="site-footer">

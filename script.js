@@ -1,10 +1,11 @@
 "use strict";
 
-// Visual contact prototype. No email service or network request is configured.
+// Contact composer: opens a draft in the visitor’s email application. No backend or automatic delivery.
 const emailDialog = document.querySelector("#email-dialog");
 const emailTrigger = document.querySelector(".email-trigger");
 const emailClose = document.querySelector("#email-dialog .email-close");
 const emailForm = document.querySelector(".email-form");
+const emailExpand = document.querySelector(".email-expand");
 
 if (emailDialog && emailTrigger && emailClose && emailForm) {
   emailTrigger.addEventListener("click", () => {
@@ -23,8 +24,32 @@ if (emailDialog && emailTrigger && emailClose && emailForm) {
 
   enableBackdropDismissal(emailDialog);
 
-  // Keep entered text in the panel; never navigate or imply delivery.
-  emailForm.addEventListener("submit", (event) => event.preventDefault());
+  emailExpand?.addEventListener("click", () => {
+    const expanded = emailDialog.classList.toggle("is-expanded");
+    emailExpand.setAttribute("aria-pressed", String(expanded));
+    emailExpand.setAttribute("aria-label", expanded ? "Restore email form size" : "Expand email form");
+    emailExpand.title = expanded ? "Restore email form size" : "Expand email form";
+  });
+
+  emailForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(emailForm);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const company = String(data.get("company") ?? "").trim();
+    const subject = String(data.get("subject") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const status = emailForm.querySelector(".email-status");
+    if (!name || !email || !subject || !message) {
+      status.textContent = "Please enter your name, email address, subject and message.";
+      return;
+    }
+    const body = [message, "", "From: " + name, "Reply email: " + email, ...(company ? ["Organization: " + company] : [])].join("\r\n");
+    const recipient = emailForm.getAttribute("action");
+    const draft = recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    status.textContent = "If your email application does not open, copy your message and use the address above.";
+    window.location.href = draft;
+  });
 }
 
 // Shared dismissal behavior for native dialogs.
@@ -44,38 +69,6 @@ function enableBackdropDismissal(dialog) {
     }
     startedOnBackdrop = false;
   });
-}
-
-// Project actions. Set data-project-url on a button when its page exists.
-// Until then, show a project-specific notice rather than a broken link.
-const projectDialog = document.querySelector("#project-dialog");
-const projectTitle = document.querySelector("#project-dialog-title");
-const projectClose = document.querySelector(".project-close");
-let activeProjectButton = null;
-
-if (projectDialog && projectTitle && projectClose) {
-  document.querySelectorAll(".project-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const destination = button.dataset.projectUrl?.trim();
-      if (destination) {
-        window.location.assign(destination);
-        return;
-      }
-      if (projectDialog.open) return;
-      activeProjectButton = button;
-      projectTitle.textContent = button.dataset.project;
-      projectDialog.showModal();
-      document.documentElement.classList.add("project-dialog-open");
-    });
-  });
-
-  projectClose.addEventListener("click", () => projectDialog.close());
-  projectDialog.addEventListener("close", () => {
-    document.documentElement.classList.remove("project-dialog-open");
-    activeProjectButton?.focus({ preventScroll: true });
-    activeProjectButton = null;
-  });
-  enableBackdropDismissal(projectDialog);
 }
 
 const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;

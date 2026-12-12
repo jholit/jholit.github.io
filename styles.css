@@ -117,8 +117,8 @@ p {
 
 .brand-link, .linkedin-link { text-decoration: none; }
 .brand-logo { display: block; width: clamp(100px, 8vw, 150px); height: auto; }
-.header-contact-links { display: flex; align-items: center; gap: 16px; }
-.linkedin-link { min-width: 44px; }
+.header-contact-links { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-end; gap: 12px; flex-shrink: 0; }
+.linkedin-link, .email-trigger { flex: 0 0 44px; width: 44px; height: 44px; }
 .linkedin-icon, .email-icon { display: block; width: 28px; height: 28px; }
 
 .email-trigger, .email-close {
@@ -253,10 +253,9 @@ p {
 .return-to-top:active, .project-button:active { transform: translateY(1px); }
 
 /* ============================================================
-   08. Email and project dialogs
+   08. Email dialog
    ============================================================ */
-html.email-dialog-open, html.email-dialog-open body,
-html.project-dialog-open, html.project-dialog-open body { overflow: hidden; }
+html.email-dialog-open, html.email-dialog-open body { overflow: hidden; }
 
 .email-dialog {
   width: min(600px, calc(100% - 32px));
@@ -278,7 +277,6 @@ html.project-dialog-open, html.project-dialog-open body { overflow: hidden; }
 .email-dialog h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.055em; line-height: 1.15; }
 .email-close { flex: 0 0 44px; margin-right: -10px; }
 .email-close svg { width: 24px; height: 24px; }
-.project-dialog #project-availability { margin-top: 20px; }
 
 .email-recipient { margin: 12px 0 32px; font-size: 2rem; font-style: italic; line-height: 1.5; }
 .email-form { display: grid; gap: 24px; }
@@ -391,4 +389,92 @@ html.project-dialog-open, html.project-dialog-open body { overflow: hidden; }
 @media (max-width: 440px) {
   .hero { min-height: 600px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 4px; }
+}
+
+/* ============================================================
+   12. Project page
+   ============================================================ */
+
+.project-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.project-page .paper { flex: 1; }
+.project-page .site-header { position: relative; }
+.project-section {
+  padding: clamp(48px, 7vw, 112px) var(--page-gutter);
+}
+.project-copy {
+  width: 100%;
+  max-width: var(--copy-width);
+  margin-inline: auto;
+}
+.project-section h1 {
+  font-size: clamp(3.75rem, 7vw, 9rem);
+  line-height: 1;
+}
+.project-section .hero-description { margin-top: 1.55em; }
+.project-entries { background: var(--section-paper); }
+.project-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Single writing project: center the section and the project itself. */
+.writings .section-copy { text-align: center; }
+.writings .section-intro { margin-inline: auto; }
+.writing-list-single { grid-template-columns: minmax(0, var(--copy-width)); justify-content: center; }
+.writing-list-single .writing-item { grid-row: auto; grid-template-rows: auto auto auto; text-align: center; }
+.writing-list-single .project-button { justify-self: center; }
+.project-section h1 { overflow-wrap: anywhere; }
+
+/* Contact composer: responsive, two-axis resizing and expanded mode. */
+.contact-dialog {
+  width: min(760px, calc(100% - 32px));
+  height: min(720px, calc(100dvh - 32px));
+  min-width: min(420px, calc(100% - 32px));
+  min-height: min(440px, calc(100dvh - 32px));
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 12px;
+  resize: both;
+  overflow: auto;
+  box-shadow: 0 22px 80px #20180f38;
+}
+.contact-dialog[open] { display: flex; flex-direction: column; }
+.contact-dialog.is-expanded {
+  width: min(1080px, calc(100% - 32px)) !important;
+  height: calc(100dvh - 32px) !important;
+  resize: none;
+}
+.email-dialog-actions { display: flex; flex: 0 0 auto; flex-flow: row nowrap; align-items: center; gap: 6px; }
+.contact-dialog .email-close { margin: 0; }
+.email-expand { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--ink); cursor: pointer; }
+.email-expand svg { width: 24px; height: 24px; }
+.email-expand:hover { opacity: .7; }
+.contact-dialog .email-recipient { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin: 12px 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); font-size: 2rem; }
+.email-recipient a { color: inherit; font-style: normal; overflow-wrap: anywhere; text-underline-offset: 3px; }
+.contact-dialog .email-form { flex: 1 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.email-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.contact-dialog .email-field { gap: 6px; }
+.contact-dialog .email-field label { font-size: 2rem; }
+.email-optional { font-size: 1.75rem; color: #5e5147; }
+.contact-dialog .email-field :is(input, textarea) { border-radius: 5px; padding: 10px 12px; background: #fff8; }
+.email-message-field { flex: 1 0 auto; display: flex; flex-direction: column; }
+.contact-dialog .email-message-field textarea { flex: 1 0 auto; min-height: 120px; resize: vertical; }
+.contact-dialog .email-form-footer p { max-width: 360px; }
+.contact-dialog .email-send { border-radius: 5px; cursor: pointer; }
+.contact-dialog .email-send:hover { background: #39312b; }
+.email-status { font-size: 1.75rem; color: #5e5147; }
+.email-status:empty { display: none; }
+@media (max-width: 560px) {
+  .contact-dialog { width: calc(100% - 20px); min-width: 0; max-width: calc(100% - 20px); max-height: calc(100dvh - 20px); height: calc(100dvh - 20px); resize: none; }
+  .contact-dialog.is-expanded { width: calc(100% - 20px) !important; height: calc(100dvh - 20px) !important; }
+  .email-field-pair { grid-template-columns: 1fr; }
+  .email-expand { display: none; }
+  .contact-dialog .email-send { width: 100%; }
 }

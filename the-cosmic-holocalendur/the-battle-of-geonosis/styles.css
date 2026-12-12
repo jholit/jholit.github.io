@@ -1,0 +1,188 @@
+@font-face {
+  font-family: "Death Star";
+  src: url("fonts/DeathStar-VmWB.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --unit: 4px;
+  --background: #111317;
+  --white: #ffffff;
+  --red: #cf3a40;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+}
+
+main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(8 * var(--unit));
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding-block: calc(8 * var(--unit));
+  padding-inline: calc(10 * var(--unit));
+}
+
+.battle-heading {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--unit));
+  font-family: "Death Star", Arial, sans-serif;
+}
+
+h1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit);
+  margin: 0;
+  font-size: calc(10 * var(--unit));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.title-white,
+.battle-date {
+  color: var(--white);
+}
+
+.title-red {
+  color: var(--red);
+}
+
+.battle-date {
+  margin: 0;
+  font-size: calc(5 * var(--unit));
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.battle-copy {
+  align-self: flex-start;
+  display: flex;
+  gap: calc(6 * var(--unit));
+  inline-size: min(100%, calc(240 * var(--unit)));
+  color: var(--white);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.battle-copy p {
+  flex: 1;
+  margin: 0;
+}
+
+.battle-sidebar {
+  --sidebar-width: 288px;
+  --sidebar-rule: rgb(255 255 255 / 14%);
+  position: fixed;
+  inset-block-start: 3%;
+  inset-inline-end: 0;
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - 12 * var(--unit));
+  overflow: auto;
+  border-block: 1px solid var(--sidebar-rule);
+  border-inline-start: 1px solid var(--sidebar-rule);
+  background: var(--background);
+  color: var(--white);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.order-of-battle[open] {
+  inline-size: var(--sidebar-width);
+  max-inline-size: 100%;
+}
+
+.order-of-battle summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(4 * var(--unit));
+  padding: calc(3 * var(--unit)) calc(5 * var(--unit));
+  font-size: 1.125rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.order-of-battle summary::-webkit-details-marker {
+  display: none;
+}
+
+.order-of-battle summary::after {
+  content: "";
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.order-of-battle[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.order-of-battle summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.order-of-battle-sections {
+  padding: calc(2 * var(--unit)) calc(5 * var(--unit)) calc(4 * var(--unit));
+}
+
+.order-of-battle-sections section + section {
+  margin-block-start: calc(4 * var(--unit));
+  padding-block-start: calc(4 * var(--unit));
+  border-block-start: 1px solid var(--sidebar-rule);
+}
+
+.order-of-battle-sections h2 {
+  margin: 0 0 calc(2 * var(--unit));
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.order-of-battle-sections ul {
+  display: grid;
+  gap: var(--unit);
+  margin: 0;
+  padding-inline-start: calc(4 * var(--unit));
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 840px) {
+  .battle-copy {
+    flex-direction: column;
+  }
+
+  .battle-sidebar {
+    position: static;
+    align-self: flex-end;
+    max-block-size: none;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: calc(6 * var(--unit));
+  }
+}
+
+@media (forced-colors: active) {
+  .title-white,
+  .title-red,
+  .battle-date,
+  .battle-copy {
+    color: CanvasText;
+  }
+}
