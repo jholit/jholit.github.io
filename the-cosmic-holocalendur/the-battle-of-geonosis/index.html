@@ -10,6 +10,7 @@
   <main>
     <header class="battle-heading">
       <h1>
+        <span class="battle-instance">First</span>
         <span class="title-white">THE BATTLE OF</span>
         <span class="title-red">GEONOSIS</span>
       </h1>
@@ -17,42 +18,75 @@
     </header>
     <div class="battle-copy">
       <p>
-        Geonosis is a world prized for its manufacturing prowess - with its past, present, and future being responsible for producing some of the galaxy's most advanced technologies and droids. Such droids included battle droids that, with the help of the Techno Union, proved to be venerated assets to many clients.
+        Years before the Clone Wars, Geonosian factories supplied battle droids to the Trade Federation, later making Geonosis a valuable ally to Count Dooku’s Separatist movement. A Jedi-led investigation into Senator Padmé Amidala’s attempted assassination revealed the Separatist threat and uncovered a clone army secretly created on Kamino.
       </p>
       <p>
-        This industrial complex proved invaluable during the start of the Clone Wars. Although both armies were not named at this time, the Confederacy of Independent Systems (CIS) and Republic forces fought on the plains of the planet where both discovered how to use their forces more efficiently as war continued.
+         The Galactic Republic authorized and deployed this force alongside the Jedi to rescue Senator Padmé Amidala and two Jedi: Master Obi-Wan Kenobi and Padawan learner Anakin Skywalker. Once completed, clone troopers engaged the droid army on the plains of Geonosis under Jedi Master Yoda’s command, thus beginning the Clone Wars.
       </p>
       <p>
-        Although a victory for the Republic, strategic goals of ending the war right there quickly faded, and thousands of troopers were lost. CIS leadership also escaped the battle, rallying more systems to the collective's cause. As for Geonosis? It would bear the scar of this battle and the war itself for decades to come...
+        Although a tactical victory for the Republic, occupying Geonosis and forcing the Separatists into retreat, it was not the strategic victory they hoped. Count Dooku, the Separatist leadership, and much of their military escaped, and with both armies committed to war, the conflict spread - reaching strategic world of Christophsis several months later...
       </p>
     </div>
-    <aside class="battle-sidebar" aria-label="Order of Battle">
-      <details class="order-of-battle">
-        <summary>Order of Battle</summary>
-        <div class="order-of-battle-sections">
-          <section>
-            <h2>Galactic Republic</h2>
-            <ul>
-              <li>Lorem ipsum dolor</li>
-              <li>Sit amet consectetur</li>
-              <li>Adipiscing elit</li>
-              <li>Sed do eiusmod</li>
-              <li>Tempor incididunt</li>
-            </ul>
+    <aside class="battle-sidebar" aria-label="Battle Order">
+      <details class="battle-order">
+        <summary>Battle Order</summary>
+        <div class="battle-order-sections" tabindex="0" role="region" aria-label="Battle Order factions and units">
+          <section aria-labelledby="republic-heading">
+            <h2 id="republic-heading">Galactic Republic</h2>
+
+            <div class="formation">
+              <h3>Jedi Assault Team</h3>
+            </div>
+
+            <div class="formation">
+              <h3>Republic Navy</h3>
+              <ul>
+                <li>V-19 test squadron</li>
+              </ul>
+            </div>
+
+            <div class="formation">
+              <h3>Rothana Assault Ship Fleet</h3>
+              <ul>
+                <li>Special Operations Brigade</li>
+                <li>501st Battalion</li>
+                <li>
+                  Yoda’s Regiment
+                  <ul>
+                    <li>Yoda’s Gunship Squadron</li>
+                    <li>Yoda’s Squad</li>
+                  </ul>
+                </li>
+                <li>Spider’s Company</li>
+                <li>SPHA-T Squadron</li>
+              </ul>
+            </div>
+
+            <h3 class="units-heading">Units</h3>
           </section>
-          <section>
-            <h2>Confederacy of<br>Independent Systems</h2>
-            <ul>
-              <li>Ut labore et dolore</li>
-              <li>Magna aliqua</li>
-              <li>Ut enim ad minim</li>
-              <li>Veniam quis nostrud</li>
-              <li>Exercitation ullamco</li>
-            </ul>
+
+          <section aria-labelledby="confederacy-heading">
+            <h2 id="confederacy-heading">Confederacy of Independent<br>Systems</h2>
+
+            <div class="formation">
+              <h3>Geonosian Droid Army</h3>
+              <ul>
+                <li>Droid Legion</li>
+              </ul>
+            </div>
+
+            <div class="formation">
+              <h3>Sabaoth Squadron</h3>
+            </div>
+
+            <h3 class="units-heading">Units</h3>
           </section>
         </div>
       </details>
     </aside>
   </main>
+  <div class="battle-image-placeholder" role="img" aria-label="Battle image placeholder">
+    <span class="placeholder-icon" aria-hidden="true"></span>
+  </div>
 </body>
 </html>

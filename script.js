@@ -5,7 +5,6 @@ const emailDialog = document.querySelector("#email-dialog");
 const emailTrigger = document.querySelector(".email-trigger");
 const emailClose = document.querySelector("#email-dialog .email-close");
 const emailForm = document.querySelector(".email-form");
-const emailExpand = document.querySelector(".email-expand");
 
 if (emailDialog && emailTrigger && emailClose && emailForm) {
   emailTrigger.addEventListener("click", () => {
@@ -24,13 +23,6 @@ if (emailDialog && emailTrigger && emailClose && emailForm) {
 
   enableBackdropDismissal(emailDialog);
 
-  emailExpand?.addEventListener("click", () => {
-    const expanded = emailDialog.classList.toggle("is-expanded");
-    emailExpand.setAttribute("aria-pressed", String(expanded));
-    emailExpand.setAttribute("aria-label", expanded ? "Restore email form size" : "Expand email form");
-    emailExpand.title = expanded ? "Restore email form size" : "Expand email form";
-  });
-
   emailForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(emailForm);
@@ -47,7 +39,7 @@ if (emailDialog && emailTrigger && emailClose && emailForm) {
     const body = [message, "", "From: " + name, "Reply email: " + email, ...(company ? ["Organization: " + company] : [])].join("\r\n");
     const recipient = emailForm.getAttribute("action");
     const draft = recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    status.textContent = "If your email application does not open, copy your message and use the address above.";
+    status.textContent = "Add the recipient’s address in your email app before sending.";
     window.location.href = draft;
   });
 }

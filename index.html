@@ -1,24 +1,27 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4ede5" />
-    <meta name="description" content="Jaqweal Holit — a professional writer focused on clarity, narrative, and meaningful content." />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4ede5">
+    <meta name="description" content="Jaqweal Holit — a professional writer focused on clarity, narrative, and meaningful content.">
     <title>Jaqweal Holit | Writer</title>
-    <link rel="preload" href="assets/parchment.webp" as="image" type="image/webp" />
-    <link rel="icon" href="assets/branding/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon-adaptive.svg" />
-    <link rel="apple-touch-icon" href="assets/branding/favicon-black-180.png" />
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="script.js"></script>
+    <link rel="preload" href="assets/parchment.webp" as="image" type="image/webp">
+    <link rel="icon" href="assets/branding/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon-adaptive.svg">
+    <link rel="apple-touch-icon" href="assets/branding/favicon-black-180.png">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <script defer src="js/page-urls.js"></script>
+    <script defer src="js/contact.js"></script>
+    <script defer src="js/intro.js"></script>
   </head>
   <body>
     <main class="paper" id="main">
       <div class="intro">
         <header class="site-header">
           <a class="brand-link" href="#main" aria-label="Jaqweal Holit — home">
-            <img class="brand-logo" src="assets/branding/jh-signature-black.svg" width="375" height="183" alt="J.H." />
+            <img class="brand-logo" src="assets/branding/jh-signature-black.svg" width="375" height="183" alt="J.H.">
           </a>
           <nav class="header-contact-links" aria-label="Contact links">
             <button class="email-trigger" type="button" aria-label="Write an email to Jaqweal Holit" aria-haspopup="dialog" aria-controls="email-dialog">
@@ -38,17 +41,15 @@
         <section class="about" aria-labelledby="about-title">
           <div class="about-copy">
             <h2 class="reveal-heading" id="about-title">THE MAN</h2>
-            <p class="about-kicker word-reveal">BEHIND THE WORDS...</p>
-            <div class="about-body">
-              <p class="hero-description word-reveal">Personally? I didn’t take the usual route into writing. My background is in UI/UX Design—understanding what catches the eye and how people move through information. Pair that with a natural instinct for words, and my move into Content and UX Writing raised an interesting question: what if I approached words the way I approached design?</p>
-            </div>
+            <p class="intro-kicker word-reveal">BEHIND THE WORDS...</p>
+            <p class="hero-description word-reveal">Personally? I didn’t take the usual route into writing. My background is in UI/UX Design—understanding what catches the eye and how people move through information. Pair that with a natural instinct for words, and my move into Content and UX Writing raised an interesting question: what if I approached words the way I approached design?</p>
           </div>
         </section>
 
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
             <h1 class="reveal-heading" id="hero-title">ARCHITECTURAL WRITING</h1>
-            <p class="hero-kicker word-reveal">AND THE MEANING BEHIND IT</p>
+            <p class="intro-kicker word-reveal">AND THE MEANING BEHIND IT</p>
             <p class="hero-description word-reveal">Good writing draws us in and gives us something worth knowing. But how do we find, follow, and make sense of it? That's where Architectural Writing comes in—bringing together natural prose, UI/UX Design, and Information Architecture to give words a place, a purpose, and a path forward.</p>
           </div>
         </section>
@@ -59,13 +60,11 @@
           <h2 class="section-heading" id="writings-title">THE WRITINGS ITSELF</h2>
           <p class="section-intro">Explore Architectural Writing in practice—giving written content structure, purpose, and a path for readers to follow.</p>
 
-          <div class="writing-list writing-list-single">
-            <article class="writing-item">
-              <h3>The Cosmic Holocalendur <span class="writing-divider">|</span> <span class="writing-discipline">Architectural Writing</span></h3>
-              <p>The Star Wars galaxy is filled with stories, but following the events that connect them is another matter. The Cosmic Holocalendur brings those events into chronological order, beginning with the three-year conflict of the Clone Wars, to make a sprawling history easier to explore and understand.</p>
-              <a class="project-button" href="the-cosmic-holocalendur/index.html" aria-label="View project: The Cosmic Holocalendur">View project</a>
-            </article>
-          </div>
+          <article class="writing-item">
+            <h3>THE HOLOCALENDUR <span class="writing-divider">|</span> <span class="writing-discipline">Architectural Writing</span></h3>
+            <p>Star Wars is a galaxy filled with great stories, but following and connecting them is complicated. The Holocalendur brings the history of the galaxy to you chronologically where the mythos of a beloved universe is reformatted into an easily digestible format. First on the list is the three year conflict known as the Clone Wars.</p>
+            <a class="project-button" href="the-cosmic-holocalendur/" aria-label="View project: The Cosmic Holocalendur">View project</a>
+          </article>
         </div>
       </section>
 
@@ -74,53 +73,48 @@
           <h2 class="section-heading" id="contact-title">CONTACT</h2>
           <p class="section-intro">These projects are only the beginning. If the way I approach writing and design has piqued your interest, I'd welcome a conversation about what I could bring to your team. You can reach me on LinkedIn or by email.</p>
 
-          <p class="section-intro contact-note"><em>Note: I am currently considering remote positions only. This may change in the future.</em></p>
+          <p class="section-intro"><em>Note: I am currently considering remote positions only. This may change in the future.</em></p>
           <a class="return-to-top" href="#main">Return to top</a>
         </div>
       </section>
     </main>
 
-    <dialog class="email-dialog contact-dialog" id="email-dialog" aria-labelledby="email-dialog-title" aria-describedby="email-availability">
+    <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-dialog-title" aria-describedby="email-availability">
       <div class="email-dialog-heading">
         <h2 id="email-dialog-title">A FEW WORDS</h2>
-        <div class="email-dialog-actions">
-          <button class="email-expand" type="button" aria-label="Expand email form" aria-pressed="false" title="Expand email form">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
-          </button>
-          <button class="email-close" type="button" aria-label="Close email form" title="Close email form">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
-          </button>
-        </div>
+        <button class="email-close" type="button" aria-label="Close email form" title="Close email form">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
       </div>
-      <p class="email-recipient">To: Jaqweal Holit <a href="mailto:j.w.holit@gmail.com">j.w.holit@gmail.com</a></p>
-      <form class="email-form" action="mailto:j.w.holit@gmail.com" method="get">
+      <p class="email-recipient">To: Jaqweal Holit</p>
+      <form class="email-form" action="mailto:" method="get">
         <div class="email-field-pair">
           <div class="email-field">
             <label for="email-name">Full name</label>
-            <input id="email-name" name="name" type="text" maxlength="120" autocomplete="name" required autofocus />
+            <input id="email-name" name="name" type="text" maxlength="120" autocomplete="name" required autofocus>
           </div>
           <div class="email-field">
             <label for="email-address">Email address</label>
-            <input id="email-address" name="email" type="email" maxlength="254" autocomplete="email" required />
+            <input id="email-address" name="email" type="email" maxlength="254" autocomplete="email" required>
           </div>
         </div>
         <div class="email-field">
           <label for="email-company">Company or organization <span class="email-optional">(optional)</span></label>
-          <input id="email-company" name="company" type="text" maxlength="160" autocomplete="organization" />
+          <input id="email-company" name="company" type="text" maxlength="160" autocomplete="organization">
         </div>
         <div class="email-field">
           <label for="email-subject">Subject</label>
-          <input id="email-subject" name="subject" type="text" maxlength="200" required />
+          <input id="email-subject" name="subject" type="text" maxlength="200" required>
         </div>
         <div class="email-field email-message-field">
           <label for="email-message">Message</label>
           <textarea id="email-message" name="message" rows="6" maxlength="3000" required></textarea>
         </div>
         <div class="email-form-footer">
-          <p id="email-availability">Opens your email application with your message ready to send. Nothing is sent from this website.</p>
+          <p id="email-availability">Opens a draft in your email app. You’ll need to enter the recipient’s address before sending.</p>
           <button class="email-send" type="submit">Open email draft</button>
         </div>
-        <p class="email-status" role="status" aria-live="polite"></p>
+        <p class="email-status" role="status"></p>
       </form>
     </dialog>
 
@@ -128,6 +122,5 @@
       <p>© 2026 Jaqweal Holit</p>
       <p>Developed using AI-Assistance.</p>
     </footer>
-
   </body>
 </html>

@@ -1,0 +1,161 @@
+html.email-dialog-open,
+html.email-dialog-open body {
+  overflow: hidden;
+}
+
+.email-dialog {
+  --dialog-gutter: 32px;
+  --muted-ink: #5e5147;
+  --field-focus: #675140;
+  width: min(1080px, calc(100% - var(--dialog-gutter)));
+  height: calc(100dvh - var(--dialog-gutter));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: clamp(20px, 3vw, 36px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  resize: none;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 22px 80px #20180f38;
+}
+
+.email-dialog[open],
+.email-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-dialog::backdrop { background: #20180f66; }
+
+.email-dialog-heading,
+.email-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.email-dialog-heading h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -.055em;
+}
+
+.email-close { flex: 0 0 44px; }
+.email-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.email-recipient {
+  margin: 12px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 2rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.email-form,
+.email-message-field,
+.email-message-field textarea {
+  flex: 1 0 auto;
+}
+
+.email-form { gap: 16px; }
+.email-field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.email-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.email-field label {
+  font-size: 2rem;
+  line-height: 1.5;
+}
+
+.email-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  background-color: #fff8;
+  color: var(--ink);
+  font: 400 2rem / 1.5 var(--font-text);
+}
+
+.email-field :is(input, textarea):focus {
+  border-color: var(--field-focus);
+  outline-color: var(--field-focus);
+  background-color: #fffc;
+}
+
+.email-message-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-message-field textarea {
+  min-height: 120px;
+  resize: none;
+}
+
+.email-form-footer { flex-wrap: wrap; }
+.email-form-footer p {
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.email-form-footer p,
+.email-optional,
+.email-status {
+  font-size: 1.75rem;
+  color: var(--muted-ink);
+}
+
+.email-status:empty { display: none; }
+
+.email-send {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 2rem / 1.5 var(--font-text);
+  cursor: pointer;
+}
+
+.email-send:hover { background: #39312b; }
+.email-send:focus-visible { outline-color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .email-field :is(input, textarea) {
+    transition: border-color 180ms ease-out, outline-color 180ms ease-out, background-color 180ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .email-field :is(input, textarea):focus { outline-color: Highlight; }
+}
+
+@media (max-width: 560px) {
+  .email-dialog { --dialog-gutter: 20px; }
+  .email-field-pair { grid-template-columns: 1fr; }
+  .email-send { width: 100%; }
+}
