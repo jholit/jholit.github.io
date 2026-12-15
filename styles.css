@@ -295,7 +295,7 @@ html.email-dialog-open, html.email-dialog-open body { overflow: hidden; }
   font: 400 2rem / 1.5 var(--font-text);
 }
 
-.email-field textarea { min-height: 150px; resize: vertical; }
+.email-field textarea { min-height: 150px; resize: none; }
 .email-form-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .email-form-footer p { max-width: 240px; font-size: 1.75rem; line-height: 1.5; color: #5e5147; }
 
@@ -311,7 +311,7 @@ html.email-dialog-open, html.email-dialog-open body { overflow: hidden; }
 }
 
 .email-send:disabled { opacity: .45; cursor: not-allowed; }
-.email-form :is(input, textarea, button):focus-visible { outline-color: var(--ink); }
+.email-form button:focus-visible { outline-color: var(--ink); }
 
 /* ============================================================
    09. Footer
@@ -431,50 +431,55 @@ html.email-dialog-open, html.email-dialog-open body { overflow: hidden; }
 .writing-list-single .project-button { justify-self: center; }
 .project-section h1 { overflow-wrap: anywhere; }
 
-/* Contact composer: responsive, two-axis resizing and expanded mode. */
+/* Contact composer */
 .contact-dialog {
-  width: min(760px, calc(100% - 32px));
-  height: min(720px, calc(100dvh - 32px));
-  min-width: min(420px, calc(100% - 32px));
-  min-height: min(440px, calc(100dvh - 32px));
-  max-width: calc(100% - 32px);
-  max-height: calc(100dvh - 32px);
+  --dialog-gutter: 32px;
+  width: min(1080px, calc(100% - var(--dialog-gutter)));
+  height: calc(100dvh - var(--dialog-gutter));
+  max-height: none;
   padding: clamp(20px, 3vw, 36px);
   border-radius: 12px;
-  resize: both;
+  resize: none;
   overflow: auto;
   box-shadow: 0 22px 80px #20180f38;
 }
 .contact-dialog[open] { display: flex; flex-direction: column; }
-.contact-dialog.is-expanded {
-  width: min(1080px, calc(100% - 32px)) !important;
-  height: calc(100dvh - 32px) !important;
-  resize: none;
-}
-.email-dialog-actions { display: flex; flex: 0 0 auto; flex-flow: row nowrap; align-items: center; gap: 6px; }
 .contact-dialog .email-close { margin: 0; }
-.email-expand { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--ink); cursor: pointer; }
-.email-expand svg { width: 24px; height: 24px; }
-.email-expand:hover { opacity: .7; }
 .contact-dialog .email-recipient { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin: 12px 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); font-size: 2rem; }
-.email-recipient a { color: inherit; font-style: normal; overflow-wrap: anywhere; text-underline-offset: 3px; }
 .contact-dialog .email-form { flex: 1 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .email-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .contact-dialog .email-field { gap: 6px; }
 .contact-dialog .email-field label { font-size: 2rem; }
 .email-optional { font-size: 1.75rem; color: #5e5147; }
-.contact-dialog .email-field :is(input, textarea) { border-radius: 5px; padding: 10px 12px; background: #fff8; }
+.contact-dialog .email-field :is(input, textarea) {
+  border-radius: 5px;
+  padding: 10px 12px;
+  background-color: #fff8;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.contact-dialog .email-field :is(input, textarea):focus {
+  border-color: #675140;
+  outline-color: #675140;
+  background-color: #fffc;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dialog .email-field :is(input, textarea) {
+    transition: border-color 180ms ease-out, outline-color 180ms ease-out, background-color 180ms ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .contact-dialog .email-field :is(input, textarea):focus { outline-color: Highlight; }
+}
 .email-message-field { flex: 1 0 auto; display: flex; flex-direction: column; }
-.contact-dialog .email-message-field textarea { flex: 1 0 auto; min-height: 120px; resize: vertical; }
+.contact-dialog .email-message-field textarea { flex: 1 0 auto; min-height: 120px; resize: none; }
 .contact-dialog .email-form-footer p { max-width: 360px; }
 .contact-dialog .email-send { border-radius: 5px; cursor: pointer; }
 .contact-dialog .email-send:hover { background: #39312b; }
 .email-status { font-size: 1.75rem; color: #5e5147; }
 .email-status:empty { display: none; }
 @media (max-width: 560px) {
-  .contact-dialog { width: calc(100% - 20px); min-width: 0; max-width: calc(100% - 20px); max-height: calc(100dvh - 20px); height: calc(100dvh - 20px); resize: none; }
-  .contact-dialog.is-expanded { width: calc(100% - 20px) !important; height: calc(100dvh - 20px) !important; }
+  .contact-dialog { --dialog-gutter: 20px; }
   .email-field-pair { grid-template-columns: 1fr; }
-  .email-expand { display: none; }
   .contact-dialog .email-send { width: 100%; }
 }
