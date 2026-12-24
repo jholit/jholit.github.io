@@ -1,6 +1,5 @@
-Jaqweal Holit — Writing Portfolio
+# Jaqweal Holit — Writing Portfolio
 
-A personal portfolio showcasing my writing, projects, and professional skills in support of my job search.
+A personal website owned by Jaqweal Holit, showcasing writing samples, creative projects, and professional skills in support of his job search.
 
-Built using HTML, CSS, and JavaScript w/ AI Assistance (ChatGPT) and UI/UX Design skillets.
-
+Built using HTML, CSS, and vanilla JavaScript, with UI/UX design practices and AI assistance (ChatGPT).

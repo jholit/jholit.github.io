@@ -1,15 +1,18 @@
 "use strict";
 
-if (location.protocol === "file:") {
-  // Open the page itself when previewing a folder link from disk.
-  for (const link of document.querySelectorAll("a[href]")) {
-    if (link.protocol === "file:" && link.pathname.endsWith("/")) {
-      link.pathname += "index.html";
+(() => {
+  if (location.protocol === "file:") {
+    // Directory links work on GitHub Pages; direct file previews need index.html.
+    for (const link of document.querySelectorAll('a[href$="/"]')) {
+      if (link.protocol === "file:") link.pathname += "index.html";
     }
+    return;
   }
-} else if (location.pathname.endsWith("/index.html")) {
-  // Clean up existing bookmarks without reloading or adding a history entry.
-  const url = new URL(location.href);
-  url.pathname = url.pathname.replace(/index\.html$/, "");
-  history.replaceState(history.state, "", url);
-}
+
+  if (/^https?:$/.test(location.protocol) && location.pathname.endsWith("/index.html")) {
+    // Normalize old bookmarks without losing their query, fragment, or history.
+    const url = new URL(location.href);
+    url.pathname = url.pathname.replace(/index\.html$/, "");
+    history.replaceState(history.state, "", url);
+  }
+})();

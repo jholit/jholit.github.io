@@ -1,0 +1,24 @@
+/* Shared local font faces. Licence notices are in assets/fonts. */
+@font-face {
+  font-family: "Portfolio Serif";
+  src: url("../assets/fonts/NotoSerifDisplay-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Portfolio Serif";
+  src: url("../assets/fonts/NotoSerifDisplay-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Death Star";
+  src: url("../assets/fonts/DeathStar-VmWB.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

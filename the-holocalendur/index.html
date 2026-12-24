@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0908">
+    <title>The Holocalendur</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/timeline.css">
+    <script defer src="../js/page-urls.js"></script>
+    <script defer src="../js/timeline.js"></script>
+  </head>
+  <body>
+    <main class="timeline-page">
+      <header class="timeline-intro" aria-labelledby="timeline-title">
+        <p class="welcome">Welcome to:</p>
+        <h1 id="timeline-title">The Holocalendur</h1>
+        <p class="timeline-description">Chronologically explaining the history of the Star Wars Galaxy.</p>
+      </header>
+
+      <div class="search" role="search">
+        <input id="event-search" type="search" aria-label="Search events" placeholder="Search events" autocomplete="off">
+        <span class="visually-hidden" id="search-status" role="status"></span>
+      </div>
+
+      <div class="timeline-viewport" id="timeline" tabindex="0" role="region" aria-label="Timeline from 22 BBY to 19 BBY">
+        <div class="timeline">
+          <ol class="time-scale" aria-label="Chronological years">
+            <li><span class="year">22 BBY</span></li>
+            <li><span class="year">21 BBY</span></li>
+            <li><span class="year">20 BBY</span></li>
+            <li><span class="year">19 BBY</span></li>
+          </ol>
+          <ol class="event-points" aria-label="Chronological events">
+            <li class="timeline-event event-geonosis is-active" data-year="22 BBY">
+              <button class="event-marker" type="button" aria-label="First Battle of Geonosis" aria-controls="event-geonosis" aria-expanded="true">
+                <span class="marker-pin" aria-hidden="true"></span>
+              </button>
+              <a class="event-card" id="event-geonosis" href="the-battle-of-geonosis/">
+                <h2>First Battle of Geonosis</h2>
+              </a>
+            </li>
+            <li class="timeline-event event-christophsis" data-year="22 BBY">
+              <button class="event-marker" type="button" aria-label="Battle of Christophsis" aria-controls="event-christophsis" aria-expanded="false">
+                <span class="marker-pin" aria-hidden="true"></span>
+              </button>
+              <article class="event-card" id="event-christophsis" aria-hidden="true" inert>
+                <h2>Battle of Christophsis</h2>
+              </article>
+            </li>
+            <li class="timeline-event event-teth" data-year="22 BBY">
+              <button class="event-marker" type="button" aria-label="Battle of Teth" aria-controls="event-teth" aria-expanded="false">
+                <span class="marker-pin" aria-hidden="true"></span>
+              </button>
+              <article class="event-card" id="event-teth" aria-hidden="true" inert>
+                <h2>Battle of Teth</h2>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

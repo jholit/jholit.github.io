@@ -1,5 +1,4 @@
-html.email-dialog-open,
-html.email-dialog-open body {
+html:has(.email-dialog[open]) {
   overflow: hidden;
 }
 
@@ -52,13 +51,44 @@ html.email-dialog-open body {
 }
 
 .email-recipient {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 12px 0 24px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--rule);
-  font-size: 2rem;
+  font-size: 1rem;
   font-style: italic;
   line-height: 1.5;
 }
+
+.email-recipient input {
+  width: 19ch;
+  max-width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 1rem / 1.5 var(--font-text);
+  user-select: text;
+}
+
+.email-copy {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 0.875rem / 1.5 var(--font-text);
+  cursor: pointer;
+}
+
+.email-copy:hover { background: var(--ink); color: var(--paper); }
+.email-copy-status { font-size: 0.875rem; color: var(--muted-ink); }
+.email-copy-status:empty { display: none; }
 
 .email-form,
 .email-message-field,
@@ -80,7 +110,7 @@ html.email-dialog-open body {
 }
 
 .email-field label {
-  font-size: 2rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -95,7 +125,7 @@ html.email-dialog-open body {
   outline-offset: 2px;
   background-color: #fff8;
   color: var(--ink);
-  font: 400 2rem / 1.5 var(--font-text);
+  font: 400 1rem / 1.5 var(--font-text);
 }
 
 .email-field :is(input, textarea):focus {
@@ -123,7 +153,7 @@ html.email-dialog-open body {
 .email-form-footer p,
 .email-optional,
 .email-status {
-  font-size: 1.75rem;
+  font-size: 0.875rem;
   color: var(--muted-ink);
 }
 
@@ -137,7 +167,7 @@ html.email-dialog-open body {
   border-radius: 5px;
   background: var(--ink);
   color: var(--paper);
-  font: 400 2rem / 1.5 var(--font-text);
+  font: 400 1rem / 1.5 var(--font-text);
   cursor: pointer;
 }
 
